@@ -1,0 +1,30 @@
+[package]
+name = "napi-rs-template"
+version = "0.1.0"
+edition = "2024"
+authors = ["Panudetingai"]
+
+[lib]
+crate-type = ["cdylib", "rlib"] # rlib lets `cargo test` run the Rust unit tests
+
+[dependencies]
+napi = { version = "3", default-features = false, features = ["napi6", "async"] }
+napi-derive = "3"
+
+[build-dependencies]
+napi-build = "2"
+
+# Profiles keep target/ small (see .cargo/config.toml for aliases)
+[profile.dev]
+debug = "line-tables-only"   # file:line in backtraces, no full debug info
+
+[profile.dev.package."*"]
+debug = false                # dependencies carry no debug info (most of target/debug/deps)
+
+[profile.test]
+debug = "line-tables-only"
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+strip = "symbols"

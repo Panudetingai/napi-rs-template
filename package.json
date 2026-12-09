@@ -1,0 +1,23 @@
+{
+  "name": "napi-rs-template",
+  "version": "0.1.0",
+  "author": "Panudetingai",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "files": ["index.js", "index.d.ts", "*.node"],
+  "napi": {
+    "binaryName": "napi-rs-template"
+  },
+  "engines": { "node": ">= 18" },
+  "scripts": {
+    "build": "napi build --platform --release",
+    "build:debug": "napi build --platform",
+    "test": "npm run test:rust && npm run test:js",
+    "test:rust": "cargo test --lib",
+    "test:js": "node --test __test__/*.test.mjs",
+    "clean": "cargo clean"
+  },
+  "devDependencies": {
+    "@napi-rs/cli": "^3.12.0"
+  }
+}

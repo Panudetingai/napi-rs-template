@@ -1,0 +1,9 @@
+[alias]
+c = "check --all-targets"
+t = "test --lib"
+lint = "clippy --all-targets -- -D warnings"
+
+[env]
+# Incremental cache is the part of target/ that grows every edit session; turn it off to keep it flat.
+# Remove this line if you prefer faster rebuilds over disk space.
+CARGO_INCREMENTAL = "0"
